@@ -1,4 +1,5 @@
 print("PROGRAMA DE CALIFICACIONES S&S:)")
+print("===|===========|===========|===")
 
 continuar = "si"
 
@@ -45,18 +46,20 @@ while continuar == "si":
 
     promedio = suma / 5
 
-    
+    print("\nRESULTADOS DEL ESTUDIANTE")
     print("Estudiante:", nombre)
     print("Promedio:", promedio)
 
     if promedio >= 4.5:
         print("Estado: Excelente")
 
-    elif promedio >= 3.0:
+    elif promedio >= 3.5:
         print("Estado: Aprobado")
 
     else:
         print("Estado: Reprobado")
 
-    continuar = input("\n¿Desea evaluar otro estudiante? si o no: ")
+    continuar = input("\n¿Desea evaluar otro estudiante? (si/no): ")
+
+print("Programa finalizado:)")
 
