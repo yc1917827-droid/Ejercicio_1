@@ -1,40 +1,62 @@
 print("PROGRAMA DE CALIFICACIONES S&S:)")
 
-nombre = input("Ingrese el nombre del estudiante: ")
+continuar = "si"
 
-suma = 0
-contador = 1
+while continuar == "si":
 
-for contador in range(1, 6):
+    nombre = input("\nIngrese el nombre del estudiante: ")
 
-    if contador == 1:
-        nota = input("Ingrese la primera nota: ")
+    suma = 0
 
-    elif contador == 2:
-        nota = input("Ingrese la segunda nota: ")
+    for contador in range(1, 6):
 
-    elif contador == 3:
-        nota = input("Ingrese la tercera nota: ")
+        nota_valida = "no"
 
-    elif contador == 4:
-        nota = input("Ingrese la cuarta nota: ")
+        while nota_valida == "no":
 
-    else:
-        nota = input("Ingrese la quinta nota: ")
+            if contador == 1:
+                nota = input("Ingrese la primera nota: ")
 
-    nota = float(nota)
+            elif contador == 2:
+                nota = input("Ingrese la segunda nota: ")
 
-    suma = suma + nota
+            elif contador == 3:
+                nota = input("Ingrese la tercera nota: ")
+
+            elif contador == 4:
+                nota = input("Ingrese la cuarta nota: ")
+
+            else:
+                nota = input("Ingrese la quinta nota: ")
+
+            try:
+                nota = float(nota)
+
+                if nota >= 0 and nota <= 5:
+
+                    suma = suma + nota
+                    nota_valida = "si"
+
+                else:
+                    print("Error: la nota debe estar entre 0 y 5")
+
+            except:
+                print("Error: solo se permiten números")
+
     promedio = suma / 5
 
-print("\nEstudiante:", nombre)
-print("Promedio:", promedio)
+    
+    print("Estudiante:", nombre)
+    print("Promedio:", promedio)
 
-if promedio >= 4.5:
-    print("Estado: Excelente")
+    if promedio >= 4.5:
+        print("Estado: Excelente")
 
-elif promedio >= 3.0:
-    print("Estado: Aprobado")
+    elif promedio >= 3.0:
+        print("Estado: Aprobado")
 
-else:
-    print("Estado: Reprobado")
+    else:
+        print("Estado: Reprobado")
+
+    continuar = input("\n¿Desea evaluar otro estudiante? si o no: ")
+
