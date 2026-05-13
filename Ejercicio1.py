@@ -25,3 +25,16 @@ for contador in range(1, 6):
     nota = float(nota)
 
     suma = suma + nota
+    promedio = suma / 5
+
+print("\nEstudiante:", nombre)
+print("Promedio:", promedio)
+
+if promedio >= 4.5:
+    print("Estado: Excelente")
+
+elif promedio >= 3.0:
+    print("Estado: Aprobado")
+
+else:
+    print("Estado: Reprobado")
